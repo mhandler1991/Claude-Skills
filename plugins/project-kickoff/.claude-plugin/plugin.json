@@ -1,6 +1,6 @@
 {
   "name": "project-kickoff",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Generates a right-sized starter doc set (PRD, ROADMAP, CLAUDE.md, and more), repo scaffolding, GitHub setup and slash commands for a new project.",
   "author": {
     "name": "Maxwell Handler",

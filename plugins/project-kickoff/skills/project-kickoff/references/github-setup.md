@@ -3,6 +3,8 @@
 Run once, after `docs/PRD.md` and `docs/ROADMAP.md` are confirmed and a repo exists (or
 right after creating one). Batch every `gh` call into as few round-trips as possible.
 
+Sections 4 to 6 write local files only and run in every kickoff, including a local-only one (`references/local-only.md`). Sections 1 to 3, 7 and 8 need a remote and `gh`.
+
 ## 1. Set the default branch and branch cleanup (tier 2+)
 
 ```bash
@@ -103,6 +105,8 @@ Write from `references/settings-json-template.md`, filled with this project's ac
 verbs (its test/lint/build command, its actual git/gh usage). This is what lets each
 skill's own `allowed-tools` stay narrow — the standing baseline covers the routine
 stuff, the skill only adds what's specific to it.
+
+This is a local file: write it in a local-only kickoff too. After writing, confirm it exists and parses (`python3 -c 'import json; json.load(open(".claude/settings.json"))'` or any JSON parser). If Claude Code refuses the write or the parse fails, do not leave it out: give the complete validated file to the person (closing summary, or the pending file's "Files not written" section) and say it was not written.
 
 ## 7. Seed the Phase 0 / Foundation issues
 

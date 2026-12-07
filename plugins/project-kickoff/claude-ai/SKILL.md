@@ -24,7 +24,7 @@ One or two questions per turn: what it is and who it's for; why now; its shape (
 `references/prd-template.md` (principles first, then scope, then the success bar), then `references/roadmap-template.md` for tiers that track phases. Confirm both before anything else.
 
 ### Step 3: the tier's other docs
-Same ownership rule as the Claude Code version: a fact lives in one file; `CLAUDE.md` routes; `workflow.md` owns the why, `commands.md` is a cheat sheet with a plain-words line per command; every §12 prohibition cites its source. Seed `docs/RATIONALE.md` from `references/rationale-template.md`. Stamp the kit version (read it from `VERSION` in this folder) into `CLAUDE.md`'s header line.
+Same ownership rule as the Claude Code version: a fact lives in one file; `CLAUDE.md` routes; `workflow.md` owns the why, `commands.md` is a cheat sheet with a plain-words line per command; every §12 prohibition cites its source. Seed `docs/RATIONALE.md` from `references/rationale-template.md`. Stamp the kit version (read it from `VERSION` in this folder) and the tier (`tier N: utility`, `app` or `platform`) into `CLAUDE.md`'s header line, at every tier.
 
 ### Step 4: build the folder tree
 With `create_file`, exactly as `references/folder-structure.md` says.
