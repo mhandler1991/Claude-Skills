@@ -16,7 +16,8 @@ Every other generated doc lives under `docs/`.** No exceptions.
 │   ├── DATA-MODEL.md              (if this project has one)
 │   ├── DEPLOY.md                  (if this project has one)
 │   ├── workflow.md                (tier 2+)
-│   └── commands.md                (tier 2+)
+│   ├── commands.md                (tier 2+)
+│   └── github-setup-pending.md    (local-only kickoffs only; temporary, never in the doc map)
 ├── .claude/
 │   ├── settings.json               (tier 2+ — baseline standing permissions)
 │   └── skills/                     (tier 2+)

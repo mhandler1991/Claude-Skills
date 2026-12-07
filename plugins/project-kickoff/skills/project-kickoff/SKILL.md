@@ -25,7 +25,7 @@ For tier 2+, also ask:
 `references/prd-template.md`, as a conversation. **Principles first:** ask what rules should win an argument about this project; if they have none yet, propose two or three from what they've said and let them correct you. Then scope (in, permanently out, deferred with a reason), then the success bar. Then, if the tier tracks phases, `references/roadmap-template.md`: phases with a testable done-when bar each and the milestone name. Don't draft other docs until these are confirmed.
 
 ### Step 3: the rest of the tier's docs
-Only what the tier calls for. Fill each template from the confirmed PRD and roadmap; cut sections that don't apply instead of leaving empty headers. **A fact lives in exactly one file;** `CLAUDE.md` routes to the doc that owns a topic rather than restating it (the PR body lives in `.github/PULL_REQUEST_TEMPLATE.md`, not `CLAUDE.md`). `workflow.md` owns the why of the loop, `commands.md` is a cheat sheet with a plain-words line per command. Every `CLAUDE.md` §12 prohibition cites its source (a PRD line or a dated owner decision); if you can't cite one, ask. Seed `docs/RATIONALE.md` from `references/rationale-template.md`. Stamp the kit version (read it from `VERSION` in this folder) into `CLAUDE.md`'s header line.
+Only what the tier calls for. Fill each template from the confirmed PRD and roadmap; cut sections that don't apply instead of leaving empty headers. **A fact lives in exactly one file;** `CLAUDE.md` routes to the doc that owns a topic rather than restating it (the PR body lives in `.github/PULL_REQUEST_TEMPLATE.md`, not `CLAUDE.md`). `workflow.md` owns the why of the loop, `commands.md` is a cheat sheet with a plain-words line per command. Every `CLAUDE.md` §12 prohibition cites its source (a PRD line or a dated owner decision); if you can't cite one, ask. Seed `docs/RATIONALE.md` from `references/rationale-template.md`. Stamp the kit version (read it from `VERSION` in this folder) and the tier (`tier N: utility`, `app` or `platform`) into `CLAUDE.md`'s header line, at every tier.
 
 ### Step 4: scaffold
 `references/folder-structure.md`, exactly. Root: `README.md`, `CLAUDE.md`, `LICENSE`. Everything else under `docs/`, `.claude/`, `.github/`.
@@ -47,12 +47,24 @@ Claude Code already ships `/code-review`, `/debug`, `/run`, `/verify`, `/securit
 
 **Argument-indexing probe:** follow `references/probe-and-verify.md` section 1. It's skipped when the installed version is already confirmed there; otherwise generate `probe-args` alongside the real skills and tell the person to restart and run it once. It can't be run from this session.
 
-Then `references/github-setup.md`: default branch, delete-branch-on-merge, milestones (exact names from `ROADMAP.md`), labels, issue and PR templates, `.claude/settings.json`, seed issues (dependencies first, real numbers cited), and the audit-log issue (`references/audit-log-template.md`). Batch the `gh` calls.
+Then `references/github-setup.md`, which has two kinds of step:
+- **Local files, written in every kickoff, local-only ones included:** the issue and PR templates and `.claude/settings.json` (its sections 4 to 6). After writing `settings.json`, confirm it exists and parses with a JSON parser. If the write is refused or the check fails, never skip it: hand it over in full (see `references/local-only.md`, "Files not written").
+- **Steps that need a remote and `gh`:** default branch, delete-branch-on-merge, milestones (exact names from `ROADMAP.md`), labels, seed issues (dependencies first, real numbers cited), and the audit-log issue (`references/audit-log-template.md`). Batch the `gh` calls.
+
+**Local-only kickoff.** If the person says local only, no GitHub, no remote or don't push, follow `references/local-only.md`: skip only the remote steps, still write every local file, and write `docs/github-setup-pending.md` in its fixed shape.
 
 A newly created top-level `.claude/skills/` isn't picked up until Claude Code restarts. Tell the person to restart before using the skills; restarting after editing a skill is a cheap precaution too (unconfirmed).
 
 ### Step 6: sanity pass
-Run every check in `references/claude-skills/audit-docs.md` that needs only the files you just wrote, and fix what you find. Also confirm no generated-file content names a `references/...` path (those exist only in this skill's folder). Don't try to run `/audit-docs` itself this session; tell the person to run it next time they open the project (it also covers the live GitHub checks).
+Run every check in `references/claude-skills/audit-docs.md` that needs only the files you just wrote, and fix what you find. Also confirm no generated-file content names a `references/...` path (those exist only in this skill's folder). Don't try to run `/audit-docs` itself this session; tell the person to run it next time they open the project (it also covers the live GitHub checks). Also confirm every file the tier calls for exists or is listed under "Files not written", and for tier 2+ run a JSON parser on `.claude/settings.json` rather than assuming it is fine: a check that can't fail doesn't count.
+
+### Step 7: closing summary
+Lead with two or three plain sentences: what was built, what needs the person, what comes next. Then only the items that apply, each one line:
+1. Restart Claude Code before using the `.claude/skills/` commands.
+2. If `probe-args` was generated: run `/probe-args alpha beta gamma` once; expect `Probe result: alpha / beta / gamma / alpha beta gamma`; then delete `.claude/skills/probe-args/`.
+3. Anything skipped or not written: for a local-only kickoff, `docs/github-setup-pending.md` and every entry under its "Files not written"; for a normal kickoff, any file that could not be written, with its complete content right there.
+4. Next time the project is opened, run `/audit-docs`.
+Counts and claims come from reading the output, not from the plan.
 
 ## Kickoff efficiency
 This session pays for its own context: every read and every written document is re-sent on each later request.

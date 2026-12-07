@@ -38,7 +38,7 @@ version of this tool made, and it's been deliberately designed out.
 
 It also sets up the project's folder structure, a handful of small helper commands
 (explained below), and — if the project uses GitHub for tracking work — the labels,
-milestones, and templates that keep that organized too.
+milestones, and templates that keep that organized too. If you want to stay local for now, say so: it still writes every file on your computer and leaves you a checklist of the GitHub steps it skipped, to run once the repository exists.
 
 ### 2. The everyday working routine (used continuously afterward)
 
