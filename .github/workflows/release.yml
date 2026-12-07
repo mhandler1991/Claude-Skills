@@ -1,0 +1,44 @@
+name: Release
+# Push a tag like project-kickoff--v0.2.1 (what `claude plugin tag` creates) and this publishes a
+# GitHub Release with that plugin's downloadable packages attached.
+on:
+  push:
+    tags: ['*--v*']
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match the plugin's version
+        run: |
+          NAME="${GITHUB_REF_NAME%%--v*}"; VER="${GITHUB_REF_NAME##*--v}"
+          [ -f "plugins/$NAME/.claude-plugin/plugin.json" ] || { echo "No plugin named '$NAME'" >&2; exit 1; }
+          PJ=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "plugins/$NAME/.claude-plugin/plugin.json" | head -1)
+          [ "$PJ" = "$VER" ] || { echo "Tag says $VER but plugin.json says $PJ. Fix the version or retag." >&2; exit 1; }
+          echo "NAME=$NAME" >> "$GITHUB_ENV"; echo "VER=$VER" >> "$GITHUB_ENV"
+
+      - name: Checks
+        run: bash scripts/check.sh --no-cli
+
+      - name: Build packages
+        run: bash scripts/build.sh "$NAME"
+
+      - name: Release notes from CHANGELOG
+        run: |
+          CL="plugins/$NAME/skills/$NAME/CHANGELOG.md"
+          [ -f "$CL" ] || { echo "No CHANGELOG at $CL" >&2; exit 1; }
+          awk -v v="$VER" '/^## /{ if (p) exit; if (index($0, "## " v) == 1) p = 1 } p' "$CL" > notes.md
+          [ -s notes.md ] || { echo "No CHANGELOG entry for $VER" >&2; exit 1; }
+          {
+            echo
+            echo "**Install:** see the [README](https://github.com/$GITHUB_REPOSITORY#install). Claude Code: \`claude plugin install $NAME@<marketplace-name>\` after adding this repo as a marketplace."
+          } >> notes.md
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$NAME $VER" --notes-file notes.md

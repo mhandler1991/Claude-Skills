@@ -1,0 +1,35 @@
+name: Feedback or finding
+description: Something a skill got wrong, missed, or should do differently
+labels: ["feedback"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version
+      description: For example project-kickoff 0.2.1 (the VERSION file in the installed skill)
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Which variant
+      options: ["Claude Code (plugin or zip)", "claude.ai (web variant)"]
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened (fact)
+      description: What you saw. Paste the exact output or generated text if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and your interpretation of why
+      description: Keep this separate from the facts above.
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence in your interpretation (1 = guess, 10 = reproduced)
+      options: ["1-2", "3-4", "5-7", "8-9", "10"]

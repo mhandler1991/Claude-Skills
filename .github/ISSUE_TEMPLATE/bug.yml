@@ -1,0 +1,28 @@
+name: Bug
+description: A skill, a script, or the install failed
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: How you installed it
+      options: ["Claude Code plugin", "Zip + update script", "claude.ai upload", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and exact error output
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Claude Code version and OS
+      description: Output of `claude --version`

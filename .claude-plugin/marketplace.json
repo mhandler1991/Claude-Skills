@@ -1,0 +1,15 @@
+{
+  "name": "mhandler1991-skills",
+  "description": "Claude Code skills by Maxwell Handler",
+  "owner": {
+    "name": "Maxwell Handler",
+    "url": "https://github.com/mhandler1991"
+  },
+  "plugins": [
+    {
+      "name": "project-kickoff",
+      "source": "./plugins/project-kickoff",
+      "description": "Generates a right-sized starter doc set, repo scaffolding, GitHub setup and slash commands for a new project."
+    }
+  ]
+}

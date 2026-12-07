@@ -1,0 +1,38 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Static checks and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static checks
+        run: bash scripts/check.sh --no-cli
+      - name: Build every plugin
+        run: |
+          for d in plugins/*/; do bash scripts/build.sh "$(basename "$d")"; done
+
+  plugin-validate:
+    # Claude Code's own validator. Non-blocking until it has passed once in CI
+    # (not yet confirmed that it needs no sign-in on a clean runner). Then set continue-on-error to false.
+    name: claude plugin validate
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: |
+          claude plugin validate . --strict
+          for d in plugins/*/; do
+            claude plugin validate "${d%/}" --strict
+            claude plugin validate "${d}skills" --strict
+          done

@@ -1,0 +1,5 @@
+# Allowlist: the ONLY plugin folders allowed in plugins/ and in marketplace.json.
+# One folder name per line. Lines starting with # are ignored.
+# A plugin must be listed here before check.sh and CI will accept it.
+# Private skills are never listed here and never placed in this repo folder.
+project-kickoff
