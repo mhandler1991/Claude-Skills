@@ -19,11 +19,8 @@ jobs:
           for d in plugins/*/; do bash scripts/build.sh "$(basename "$d")"; done
 
   plugin-validate:
-    # Claude Code's own validator. Non-blocking until it has passed once in CI
-    # (not yet confirmed that it needs no sign-in on a clean runner). Then set continue-on-error to false.
     name: claude plugin validate
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
